@@ -2,7 +2,7 @@ from ninja.errors import HttpError
 
 from apps.project.models import Project
 from ninja import Schema, ModelSchema
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from typing import List, Optional
 
 window_file_str = ['\\', '/', ':', '*', '?', '"', '<', '>', "|"]
@@ -34,9 +34,19 @@ class ProjectCreateInput(ModelSchema):
     @field_validator('ident')
     @staticmethod
     def check_ident_window(val):
+        # 纯空格标识后续会生成同名目录，必须在入口拦下并给出准确提示
+        if not (val or '').strip():
+            raise HttpError(400, message='项目标识不能为空或纯空格')
         if any(window_str in val for window_str in window_file_str):
             raise HttpError(400, message='标识包含window文件名不允许的特殊字符')
         return val
+
+    @model_validator(mode='after')
+    def check_date_order(self):
+        # 7.2 用户差错防御性：后端必须独立校验日期先后，不能只依赖前端
+        if self.beginTime and self.endTime and self.endTime < self.beginTime:
+            raise HttpError(400, message='结束时间不能早于开始时间')
+        return self
 
 class DeleteSchema(Schema):
     ids: List[int]

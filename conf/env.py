@@ -24,6 +24,10 @@ DATABASE_USER = env('DATABASE_USER', default="root")
 DATABASE_PASSWORD = env('DATABASE_PASSWORD', default="root")
 # 数据库名
 DATABASE_NAME = env('DATABASE_NAME', default="chengdu_test_plant_v1")
+# 数据库连接复用时长（秒）：0 表示每个请求新建连接，高并发下会耗尽本机临时端口
+DATABASE_CONN_MAX_AGE = env.int('DATABASE_CONN_MAX_AGE', default=60)
+# 复用连接前先做健康检查，避免 MySQL 断开空闲连接后拿到坏连接
+DATABASE_CONN_HEALTH_CHECKS = env.bool('DATABASE_CONN_HEALTH_CHECKS', default=True)
 
 # ================================================= #
 # ******************** celery配置  **************** #

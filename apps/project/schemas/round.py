@@ -1,6 +1,7 @@
 from typing import Optional
 from ninja import Schema, ModelSchema
-from pydantic import Field
+from ninja.errors import HttpError
+from pydantic import Field, model_validator
 from apps.project.models import Round, InfluenceItem
 
 # 输出树状信息的schema
@@ -56,6 +57,13 @@ class CreateRoundInputSchema(ModelSchema):
         fields_optional = ['best_condition_tem', 'best_condition_voltage',
                            'low_condition_tem', 'low_condition_voltage', 'typical_condition_tem',
                            'typical_condition_voltage', 'grade']
+
+    @model_validator(mode='after')
+    def check_date_order(self):
+        # 7.2 用户差错防御性：轮次起止时间先后由后端独立校验，不依赖前端
+        if self.beginTime and self.endTime and self.endTime < self.beginTime:
+            raise HttpError(400, message='结束时间不能早于开始时间')
+        return self
 
 # influence_item return
 class InfluenceItemOutSchema(ModelSchema):

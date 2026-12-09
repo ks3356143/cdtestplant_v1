@@ -11,7 +11,7 @@ from ninja import File, UploadedFile
 from ninja.errors import HttpError
 from ninja_extra.controllers import api_controller, ControllerBase, route
 from ninja_jwt.authentication import JWTAuth
-from ninja_extra.permissions import IsAuthenticated
+from ninja_extra.permissions import AllowAny, IsAuthenticated
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.db.models import QuerySet
@@ -347,7 +347,7 @@ class GenerateSeitaiController(ControllerBase):
     # 二段式非阻塞下载文件接口（只读流式响应，无 DB 写，无需事务）
     # 该接口由前端 iframe 直接发起，浏览器不会带上 Authorization 头，
     # 因此按"一次性下载令牌"鉴权（令牌短时效、用后失效），在此显式关闭 JWT 校验。
-    @route.get('/download/{token}', url_name='download-with-token', auth=None)
+    @route.get('/download/{token}', url_name='download-with-token', auth=None, permissions=[AllowAny])
     def download_file_with_token(self, token: str):
         file_path = get_file_by_token(token)
         if not file_path:

@@ -85,6 +85,9 @@ DATABASES = {
         "USER": DATABASE_USER,
         "PASSWORD": DATABASE_PASSWORD,
         "NAME": DATABASE_NAME,
+        # 连接复用，高并发下避免每个请求新建 MySQL 连接耗尽本机临时端口
+        "CONN_MAX_AGE": DATABASE_CONN_MAX_AGE,
+        "CONN_HEALTH_CHECKS": DATABASE_CONN_HEALTH_CHECKS,
     }
 }
 

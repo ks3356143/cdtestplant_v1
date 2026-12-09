@@ -13,11 +13,14 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'cdtestplant_v1.settings')
 TRUSTED_PROXY = os.environ.get('WAITRESS_TRUSTED_PROXY', '127.0.0.1')
 
 # waitress-wsgi服务器
+# 线程数可通过环境变量调整，默认 16，保证 20 并发场景下排队不过深
+WAITRESS_THREADS = int(os.environ.get('WAITRESS_THREADS', '16'))
 print('接口服务器启动完毕...')
 serve(
     app=application,
     host='127.0.0.1',
     port=8000,
+    threads=WAITRESS_THREADS,
     trusted_proxy=TRUSTED_PROXY,
     trusted_proxy_count=1,
     trusted_proxy_headers={'x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-host'},
