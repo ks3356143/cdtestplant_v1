@@ -9,9 +9,9 @@ from ninja_jwt.authentication import JWTAuth
 # 导入数据库模型
 from apps.project.models import Project
 from apps.dict.models import DictItem
-from docxtpl import InlineImage
+from docform import InlineImage
 # 导入文档处理相关
-from docxtpl import DocxTemplate
+from docform import DocxTemplate
 # 导入自己工具
 from utils.chapter_tools.csx_chapter import create_csx_chapter_dict, chapter_no
 from utils.util import get_ident, get_case_ident

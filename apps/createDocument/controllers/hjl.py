@@ -5,12 +5,12 @@ from ninja_extra.permissions import IsAuthenticated
 from ninja_jwt.authentication import JWTAuth
 from django.db import transaction
 from django.db.models import QuerySet
-from docxtpl import DocxTemplate
+from docform import DocxTemplate
 from apps.dict.models import DictItem
 from utils.chen_response import ChenResponse
 from django.shortcuts import get_object_or_404
 from typing import Union
-from docxtpl import InlineImage
+from docform import InlineImage
 from apps.project.models import Dut, Project, Round
 from apps.project.tools.access_control import check_project_access_by_id
 from utils.util import get_list_dict, get_str_dict, get_ident, get_case_ident, digit_to_chinese
