@@ -7,7 +7,7 @@ from ninja_jwt.authentication import JWTAuth
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.db.models import QuerySet, Q
-from docxtpl import DocxTemplate
+from docform import DocxTemplate
 from docx import Document
 # 导入模型
 from apps.project.models import Project, Round, Dut

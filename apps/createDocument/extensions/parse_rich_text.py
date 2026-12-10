@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 from bs4.element import Tag, NavigableString
 import base64
 import io
-from docxtpl import InlineImage
+from docform import InlineImage
 from docx.shared import Mm
 import re
 

@@ -11,7 +11,7 @@ from django.db.models import Q
 from apps.project.models import Project
 from apps.dict.models import DictItem
 # 导入文档处理类
-from docxtpl import DocxTemplate
+from docform import DocxTemplate
 from docx import Document
 # 导入自己工具
 from utils.chen_response import ChenResponse

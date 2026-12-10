@@ -1,5 +1,5 @@
 from apps.project.models import Project, Round, InfluenceArea
-from docxtpl import DocxTemplate
+from docform import DocxTemplate
 from utils.util import *
 from django.db.models import Q
 from ninja.errors import HttpError

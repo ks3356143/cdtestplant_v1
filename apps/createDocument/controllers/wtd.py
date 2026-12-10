@@ -8,7 +8,7 @@ from ninja_jwt.authentication import JWTAuth
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 # 导入文档处理模块
-from docxtpl import DocxTemplate, InlineImage
+from docform import DocxTemplate, InlineImage
 # 导入ORM模型
 from apps.project.models import Project, Case
 # 导入工具

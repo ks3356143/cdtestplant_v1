@@ -11,7 +11,7 @@ from ninja_extra.permissions import IsAuthenticated
 from ninja_jwt.authentication import JWTAuth
 from django.db import transaction
 from django.db.models import Q
-from docxtpl import DocxTemplate, InlineImage
+from docform import DocxTemplate, InlineImage
 from pathlib import Path
 from utils.chen_response import ChenResponse
 from apps.project.tools.access_control import check_project_access_by_id
